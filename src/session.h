@@ -84,8 +84,8 @@ struct Session {
     Pool pool;
     Session(Engine & e_, int cap_, const char * t, const char * o) : e(e_), cap(cap_), onnx(o) { pool.add(e, t); }
     static double ms(clk::time_point a) { return std::chrono::duration<double, std::milli>(clk::now() - a).count(); }
-    double kx = 1.15;
-    // строк 50 Гц сверху: звук + хвосты 0.8 с и выравнивание кусков
+    double kx = 1.35;
+    // строк 50 Гц сверху: звук + хвосты 0.8 с и выравнивание кусков до 64 строк
     size_t rows_est(size_t n) const { return (size_t)(n / 320 * kx) + 4096; }
 
     // буферы под звук в n отсчётов: есть — взять прежние, мало — выделить заново
@@ -285,16 +285,16 @@ struct Session {
         try {
             return pass(w, o, s);
         } catch (const Small &) {}
-        kx = 2.2;
+        kx = 2.6;
         drop();
         printf(TR("[tachyscribe] many short slices: buffers enlarged, processing the file again\n", "[tachyscribe] много коротких кусков: буферы увеличены, файл считается заново\n"));
         // редкая речь: каждый кусок добавляет до 1.2 с тишины и выравнивания
         try {
             auto r = pass(w, o, s);
-            kx = 1.15;
+            kx = 1.35;
             return r;
         } catch (...) {
-            kx = 1.15;
+            kx = 1.35;
             throw;
         }
     }

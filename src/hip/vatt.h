@@ -54,7 +54,8 @@ __global__ void __launch_bounds__(256) k_vatt(AttArg a) {
     float e[RPT] = {}, acc[CW];
 #pragma unroll
     for (int i = 0; i < CW; ++i) acc[i] = 0.f;
-    for (int j0 = b.st & ~31; j0 < j1; j0 += 32) {
+    // плитки — от начала куска (b.st кратно 8, чётность j сохраняется): порядок сложения не зависит от места куска в пачке
+    for (int j0 = b.st; j0 < j1; j0 += 32) {
         __syncthreads();
         if (tid < 128) {  // ключи плитки: 32 x 32 half головы h
             const int kj = tid >> 2, u = tid & 3, j = j0 + kj;

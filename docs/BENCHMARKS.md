@@ -21,12 +21,12 @@ The tinyasr reference CPU engine (8 threads, same model) takes 267 s on the audi
 
 | Mode | Option | Audiobook, time | Calls, time | WER audiobook | WER calls |
 |---|---|---|---|---|---|
-| W4A4 (default) | — | 1.28 s | 1.44 s | 23.22% | 31.22% |
+| W4A4 (default) | — | 1.28 s | 1.44 s | 23.26% | 31.26% |
 | Mixed | `--a8 *cv,2*` | 1.43 s | 1.62 s | 22.67% | 30.24% |
 | W8A8 | `--planes 22 --fe 22` | 1.78 s | 2.11 s | 22.14% | 30.06% |
 | CPU reference (fp32/int8) | | 267 s | — | 21.95% | 30.46% |
 
-Times in this table come from an earlier build and a slightly warmer GPU; the current build measures 1.25 s / 1.40 s for W4A4 with identical text.
+Times in this table come from an earlier build and a slightly warmer GPU; the current build stays within 1.25 s / 1.40 s for W4A4. Its WER was re-measured on 2026-12-23, after slices were aligned so that the text no longer depends on `--rows`; the other modes were not re-measured.
 
 ## HTTP server (2026-12-07)
 

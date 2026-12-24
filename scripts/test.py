@@ -214,6 +214,10 @@ def main():
         srt, vtt = open(base + '.srt', encoding='utf-8').read(), open(base + '.vtt', encoding='utf-8').read()
         js = json.load(open(base + '.json', encoding='utf-8'))
         ok('%s: srt / vtt / json' % name, srt.startswith('1\n') and vtt.startswith('WEBVTT') and len(js) > 0)
+        if name == 'de1.mp3':  # мелкие пачки (здесь их несколько) дают тот же текст байт в байт
+            r = run(os.path.join(DATA, name), tzf, vad, base + '.rows.txt', '--rows', '2048', *extra)
+            ok('%s: the same text with --rows 2048' % name, r.returncode == 0 and open(base + '.rows.txt', encoding='utf-8').read() == got,
+               r.stderr.strip()[-200:])
 
     # сервер: HTTP как у whisper.cpp, автоязык, смешанный файл
     port, pipe = free_port(), 'tachyscribe-test-%d' % os.getpid()
