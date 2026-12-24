@@ -19,6 +19,9 @@ def main():
         if not p:
             sys.exit('[tachyscribe] no %s: build with CMake first' % n)
         bins.append((p, n + EXE))
+        newest = max(os.path.getmtime(os.path.join(d, x)) for d, _, xs in os.walk(os.path.join(R, 'src')) for x in xs)
+        if os.path.getmtime(p) < newest and n == 'tachyscribe':
+            sys.exit('[tachyscribe] %s is older than the sources: build it again' % p)
     out = os.path.join(R, 'build', 'dist')
     os.makedirs(out, exist_ok=True)
     z = os.path.join(out, name + '.zip')
