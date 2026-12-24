@@ -4,7 +4,7 @@
 
 - Laptop RTX 2070 Super (Turing, 115 W limit), Windows 11, CUDA 12.8, driver 596.21, Windows power scheme "Silent", on AC power.
 - **Wall clock of the whole process** — the `WHOLE PROCESS` line printed by the engine: process start, CUDA context, weights (from the GPU cache file), reading audio, VAD, features, encoder, decoder, writing the output.
-- The GPU cools down to ≤ 55 °C before every run; the median of several runs is reported (5 for the long files, 3 for the other tables). Under sustained load the GPU hits its power limit and runs at 1425–1650 MHz instead of 1860 MHz.
+- The GPU cools down to ≤ 55 °C before every run (before each HTTP series); the median of several runs is reported (5 for the long files, 10 for HTTP requests, 3 for the other tables). Under sustained load the GPU hits its power limit and runs at 1425–1650 MHz instead of 1860 MHz.
 - WER only against human transcripts, with the same normalisation for every engine.
 - Text is checked to be byte-identical between builds that are not supposed to change it; the 5 runs of each long file give byte-identical text.
 
@@ -18,7 +18,7 @@
 
 Median of 5 runs of each file, run in turn (audiobook, calls, control set, on repeat), GPU cooled to ≤ 55 °C before every run. Range over the 5 runs: audiobook 1.09–1.15 s, calls 1.13–1.20 s, control set 1.10–1.14 s. WER: audiobook 23.30%, calls 31.15%, control set 31.91%.
 
-The tinyasr reference CPU engine (`reference/runner`, 8 threads, `TINYASR_INT8=1x`, same model) takes **325 s** on the audiobook (wall clock 324.5 s, measured 2026-12-24 on the same laptop, WER 21.95%); the earlier table listed 267 s, which this run did not reproduce. Through the resident server, files back to back without cooling (warm GPU, 59–67 °C, client wall clock, median of 5): audiobook 0.87 s, calls 0.94 s, control set 0.90 s; the text is byte-identical to the one-process runs.
+The tinyasr reference CPU engine (tinyasr's own CPU runner, 8 threads, `TINYASR_INT8=1x`, same model) takes **325 s** on the audiobook (wall clock 324.5 s, measured 2026-12-24 on the same laptop, WER 21.95%); the earlier table listed 267 s, which this run did not reproduce. Through the resident server, files back to back without cooling (warm GPU, 59–67 °C, client wall clock, median of 5): audiobook 0.87 s, calls 0.94 s, control set 0.90 s; the text is byte-identical to the one-process runs.
 
 ## Accuracy and precision modes (2026-12-24)
 
