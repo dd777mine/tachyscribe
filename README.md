@@ -4,6 +4,7 @@
 
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
 [![Platforms: Windows, Linux](https://img.shields.io/badge/platforms-Windows%20%7C%20Linux-lightgrey.svg)](#requirements)
+[![build](https://github.com/dd777mine/tachyscribe/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/dd777mine/tachyscribe/actions/workflows/build.yml)
 
 **Speech-to-text on NVIDIA GPUs: a 3.5-hour Russian audiobook is transcribed in 1.12 seconds — process start to exit — on a laptop RTX 2070 Super in the "Silent" power scheme on AC power.**
 
@@ -18,7 +19,7 @@ Tachyscribe (Greek *tachys*, fast) is a from-scratch CUDA engine for [tinyasr](h
 | 25 s of speech over HTTP | **27 ms** compute, 46 ms request | — |
 | WER, audiobook / calls | 23.3% / 31.2% | 22.0% / 30.5% |
 
-Laptop RTX 2070 Super (115 W), Windows 11, driver 596.21, power scheme "Silent", AC power. Wall clock of the whole process, median of 5 runs, GPU cooled to ≤ 55 °C before every run. WER is against human transcripts. Method and more numbers: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+Laptop RTX 2070 Super (115 W), Windows 11, driver 596.21, power scheme "Silent", AC power. Audiobook and calls: wall clock of the whole process, median of 5 runs, GPU cooled to ≤ 55 °C before every run. HTTP: median of 10 requests (GPU cooled before the series), Compute = the `X-Processing-Ms` header. WER is against human transcripts. Method and more numbers: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
 ## Quick start
 
@@ -43,12 +44,12 @@ On Windows run the commands from a "x64 Native Tools" prompt; binaries get `.exe
 
 ## Features
 
-- **Small:** one executable (~18 MB built for all four GPU generations, ~8 MB for one) and 38 MB of model per language group; no Python, PyTorch or other runtime to install.
+- **Small:** one executable (~18 MB built for four GPU targets: Turing, Ampere, Ada, Hopper; ~8 MB for one) and ~38 MB of model per language group; no Python, PyTorch or other runtime to install.
 - **Fast:** int4 weights and activations on tensor cores (`mma.m8n8k32.s4`), attention without materialising the score matrix, whole-file batching, all slices decoded at once.
 - **OpenAI-compatible:** `POST /v1/audio/transcriptions` and `GET /v1/models`; official OpenAI libraries work with `base_url` pointed here.
 - **Drop-in for whisper.cpp server:** `POST /inference` with the same fields and `json` / `verbose_json` / `text` / `srt` / `vtt` responses, `GET /health`.
 - **Languages:** English, Russian, Ukrainian by default; German, French, Polish, Czech, Slovak with extra models. Several models can be loaded at once; the request picks one by language.
-- **Automatic language detection** (`language=auto`): a tiny on-GPU language identifier listens to six windows of the file (under 10 ms). Mixed-language files are handled by a cascade: uncertain passages are re-checked and re-transcribed with the right model, so each phrase gets its own language.
+- **Automatic language detection** (`language=auto`): a tiny on-GPU language identifier listens to six windows of the file (about 10 ms). Mixed-language files are handled by a cascade: uncertain passages are re-checked and re-transcribed with the right model, so each phrase gets its own language.
 - **Any audio or video:** 16 kHz mono WAV is read directly, everything else is decoded by ffmpeg in parallel with recognition.
 - **Word timings and subtitles:** TXT, SRT, VTT, JSON.
 - **Server mode:** CUDA context, weights and buffers stay ready between files; VRAM is released after a configurable idle time.
@@ -107,13 +108,13 @@ The output format follows the extension: `.txt`, `.srt`, `.vtt`, `.json`. `tachy
 | `--web <dir>` | Also serve the web client on `127.0.0.1:8090` |
 | `--keep <s>` | Keep VRAM for this long after a file (default 5; `-1` — always) |
 | `--http-old <cmd>` | Command that starts another whisper server for languages outside the pool |
-| `--planes 22` | W8A8 instead of W4A4: WER 23.3% → 22.1% on the audiobook and 31.2% → 30.3% on calls, about 40–50% slower |
+| `--planes 22 --fe 22` | W8A8 instead of W4A4: WER 23.3% → 22.1% on the audiobook and 31.2% → 30.3% on calls, about 40–50% slower |
 
 ## Requirements
 
 - NVIDIA GPU, Turing or newer with int4 tensor cores: RTX 20xx / 30xx / 40xx, GTX 16xx, T4, A10, L4, A100. Hopper and Blackwell are untested (int4 MMA may be unavailable).
 - Driver for CUDA 12.x. About 1.8 GB of VRAM while a file is processed, ~100 MB when idle.
-- Windows 10/11 or Linux (x86-64).
+- Windows 10/11 or Linux (x86-64 with AVX2).
 - AMD: experimental, see [below](#amd-experimental).
 - To build: CUDA Toolkit 12.x, CMake 3.20+, MSVC 2019+ (Windows) or GCC 9+ (Linux), Python 3 for the scripts.
 - [ffmpeg](https://ffmpeg.org/) in `PATH` for anything other than 16 kHz mono WAV.
@@ -125,7 +126,7 @@ The output format follows the extension: `.txt`, `.srt`, `.vtt`, `.json`. `tachy
 - No streaming mode yet: whole files only.
 - Scripts without spaces between words (Chinese, Khmer) are not supported by the subtitle builder.
 - The server speaks plain HTTP. When you open it to the network (`--http 0.0.0.0:8081`), always give it `--api-key` and consider `--max-upload`; across untrusted networks put a TLS reverse proxy in front.
-- Not verified yet: CI on GitHub has not run; Linux with an NVIDIA card is verified only partially; the web client has not been tested in Firefox.
+- Not verified yet: Linux with an NVIDIA card is verified only partially; the web client has not been tested in Firefox. CI (`build.yml`) passed on the first push: it builds for Linux, Windows and the Vega 8 (HIP) target and checks `--help` and `scripts/release/scan.py`; it has no GPU, so the engine itself is not tested there.
 
 ## AMD (experimental)
 

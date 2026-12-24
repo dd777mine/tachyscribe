@@ -34,7 +34,7 @@ Another program holds the GPU. The server waits and retries; if it still fails, 
 No, whole files only.
 
 **How accurate is it?**
-As accurate as the tinyasr models in int4: about 1 point of word error rate worse than the CPU reference on our two human-transcribed sets. `--planes 22 --fe 22` closes most of the gap and is about 40% slower. See [BENCHMARKS.md](BENCHMARKS.md).
+As accurate as the tinyasr models in int4: 0.7–1.4 points of word error rate worse than the CPU reference on our two human-transcribed sets (audiobook 23.3% against 22.0%, calls 31.2% against 30.5%). `--planes 22 --fe 22` closes the gap (22.1% / 30.3%) and is about 40–50% slower. See [BENCHMARKS.md](BENCHMARKS.md).
 
 **Messages in Russian?**
 Set `TACHYSCRIBE_LANG=ru`; the web client has a switch in the header.
