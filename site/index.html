@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tachyscribe — speech to text on your NVIDIA GPU</title>
-<meta name="description" content="A from-scratch CUDA engine for tinyasr models: a 3.5-hour audiobook in 1.25 seconds on a laptop RTX 2070 Super. OpenAI-compatible API, runs locally.">
+<meta name="description" content="A from-scratch CUDA engine for tinyasr models: a 3.5-hour audiobook in 1.12 seconds on a laptop RTX 2070 Super (power scheme Silent). OpenAI-compatible API, runs locally.">
 <style>
 :root { --bg: #fafaf9; --fg: #1c1c1e; --mute: #6b6b70; --line: #dcdcdf; --card: #fff; --acc: #2563eb; color-scheme: light dark; }
 @media (prefers-color-scheme: dark) { :root { --bg: #161618; --fg: #e8e8ea; --mute: #9a9aa0; --line: #333338; --card: #1f1f22; --acc: #60a5fa; } }
@@ -33,11 +33,11 @@ li { margin: .3rem 0; }
   <a href="https://github.com/dkaraush/tinyasr">tinyasr</a> models with an OpenAI-compatible API.</p>
 
   <div class="stats">
-    <div class="stat"><b>1.25 s</b><span>3.5-hour audiobook, process start to exit</span></div>
-    <div class="stat"><b>32 ms</b><span>25 s of speech over HTTP</span></div>
+    <div class="stat"><b>1.12 s</b><span>3.5-hour audiobook, process start to exit</span></div>
+    <div class="stat"><b>27 ms</b><span>25 s of speech over HTTP (46 ms request)</span></div>
     <div class="stat"><b>~18 MB</b><span>one executable, no Python or PyTorch to run it</span></div>
   </div>
-  <p class="note">Laptop RTX 2070 Super, 115 W. Word error rate on the same audiobook: 23.2% (the CPU reference of the same model: 22.0%, 267 s).</p>
+  <p class="note">Laptop RTX 2070 Super, 115 W, Windows 11, driver 596.21, power scheme "Silent", on AC. Median of 5 runs, GPU cooled to ≤ 55 °C. Word error rate on the same audiobook: 23.3% (the CPU reference of the same model: 22.0%, 325 s); on 4.6 h of phone calls: 31.2% (CPU reference 30.5%).</p>
 
   <h2>What you get</h2>
   <ul>
@@ -58,9 +58,10 @@ python scripts/start.py</pre>
   <ul>
     <li>NVIDIA Turing, Ampere or Ada. Hopper and Blackwell are untested.</li>
     <li>Whole files only, no streaming.</li>
-    <li>Small models: fast and good for drafts, search and subtitles, less accurate than large Whisper models on hard audio.</li>
+    <li>Quality is that of tinyasr models in int4: 0.7–1.4 points of word error rate above the CPU reference on our two human-transcribed sets (<code>--planes 22 --fe 22</code> closes the gap and is about 40–50% slower).</li>
+    <li>The server speaks plain HTTP: when opening it to the network, give it <code>--api-key</code>.</li>
   </ul>
-  <p class="note">GPL-3.0-or-later.</p>
+  <p class="note">CI on GitHub has not run yet; Linux with an NVIDIA card is verified only partially; the web client has not been tested in Firefox. GPL-3.0-or-later.</p>
 </main>
 </body>
 </html>

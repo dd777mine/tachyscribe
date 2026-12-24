@@ -66,9 +66,7 @@ struct Plan {
             for (; i < sl.size(); ++i) {
                 kp.clear();
                 compress(vf, sl[i].first, sl[i].second, kp);
-                const int nk = (int)kp.size(), tf = 4 * nk + 80, t = (tf - 7) / 2, w = (t + 4 + 63) / 64 * 64;
-                // w кратна 64: внимание считает плитками по 8 строк, а в стеках ds = 8 это 64 строки на 50 Гц. Иначе кусок
-                // начинался бы с середины плитки, и текст зависел бы от раскладки по пачкам (--rows)
+                const int z = trim_tail(vf, kp), nk = (int)kp.size(), tf = 4 * (nk + z), t = seq_len(nk + z), w = seq_rows(nk + z);
                 if (r + w > cap && r) {
                     full = true;
                     break;

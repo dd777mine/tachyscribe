@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Tachyscribe: speech to text on your NVIDIA GPU">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1322"/>
+      <stop offset="1" stop-color="#122640"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="tail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#38bdf8" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#5eead4" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="tail2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#818cf8" stop-opacity="0"/>
+      <stop offset="1" stop-color="#7dd3fc" stop-opacity="0.7"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5eead4" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#5eead4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1280" height="640" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1280" height="10" fill="url(#bar)"/>
+
+  <!-- comet: own drawing, speed trail to the lower left -->
+  <g aria-hidden="true">
+    <path d="M 1094 122 L 700 272 L 708 296 L 1098 160 Z" fill="url(#tail)"/>
+    <path d="M 992 90 L 812 156 L 818 170 L 998 110 Z" fill="url(#tail2)"/>
+    <path d="M 1012 190 L 866 250 L 872 264 L 1018 206 Z" fill="url(#tail2)"/>
+    <circle cx="1112" cy="140" r="54" fill="url(#glow)"/>
+    <circle cx="1112" cy="140" r="22" fill="#5eead4"/>
+    <circle cx="1105" cy="133" r="8" fill="#ecfeff" opacity="0.9"/>
+    <g fill="#a8bdd3">
+      <circle cx="912" cy="76" r="2.5" opacity="0.7"/>
+      <circle cx="780" cy="196" r="2" opacity="0.5"/>
+      <circle cx="860" cy="246" r="2.5" opacity="0.6"/>
+      <circle cx="1002" cy="240" r="2" opacity="0.5"/>
+      <circle cx="1184" cy="92" r="2.5" opacity="0.7"/>
+      <circle cx="1190" cy="216" r="2" opacity="0.4"/>
+    </g>
+  </g>
+
+  <g font-family="Segoe UI, Arial, Helvetica, sans-serif">
+    <text x="80" y="150" font-size="108" font-weight="700" fill="#f1f5f9" letter-spacing="-2">Tachyscribe</text>
+    <text x="82" y="206" font-size="38" font-weight="600" fill="#7dd3fc">Speech to text on your NVIDIA GPU</text>
+    <text x="82" y="262" font-size="26" fill="#a8bdd3">A from-scratch CUDA engine for tinyasr models (Zipformer2 + TDT):</text>
+    <text x="82" y="298" font-size="26" fill="#a8bdd3">VAD, features, encoder, decoder and word timings all on the GPU.</text>
+
+    <g>
+      <rect x="82" y="340" width="356" height="168" rx="18" fill="#15273e" stroke="#2b4a6b" stroke-width="2"/>
+      <text x="110" y="416" font-size="62" font-weight="700" fill="#5eead4">1.12 s</text>
+      <text x="110" y="458" font-size="24" fill="#c3d2e2">3.5-hour audiobook, whole</text>
+      <text x="110" y="488" font-size="24" fill="#c3d2e2">process, start to exit</text>
+    </g>
+    <g>
+      <rect x="462" y="340" width="356" height="168" rx="18" fill="#15273e" stroke="#2b4a6b" stroke-width="2"/>
+      <text x="490" y="416" font-size="62" font-weight="700" fill="#5eead4">11 300×</text>
+      <text x="490" y="458" font-size="24" fill="#c3d2e2">faster than real time on a</text>
+      <text x="490" y="488" font-size="24" fill="#c3d2e2">laptop RTX 2070 Super</text>
+    </g>
+    <g>
+      <rect x="842" y="340" width="356" height="168" rx="18" fill="#15273e" stroke="#2b4a6b" stroke-width="2"/>
+      <text x="870" y="416" font-size="62" font-weight="700" fill="#5eead4">23.3%</text>
+      <text x="870" y="458" font-size="24" fill="#c3d2e2">word error rate, audiobook</text>
+      <text x="870" y="488" font-size="24" fill="#c3d2e2">CPU reference: 22.0%</text>
+    </g>
+
+    <text x="82" y="574" font-size="24" fill="#8fa6be">OpenAI-compatible API · whisper.cpp-compatible API · Windows and Linux · GPL-3.0-or-later</text>
+    <text x="82" y="608" font-size="18" fill="#6f879f">Laptop RTX 2070 Super (115 W), power scheme Silent, AC · docs/BENCHMARKS.md, 2026-12-24 · WER against human transcripts.</text>
+  </g>
+</svg>

@@ -96,6 +96,10 @@ inline bool mem_wav(const void * d, size_t n, Wav & w) {
     return false;
 }
 
+// Поля куска в кадрах 40 мс [2026-12-24]: LEAD — тишина перед речью (короче — модель глотает первые слова); TAIL — не меньше стольких кадров
+// после речи (запаздывание модели 8 кадров), из них настоящей тишины до TAIL_REAL, дальше нули
+static constexpr int LEAD = 20, TAIL = 12, TAIL_REAL = 4;
+
 // куски [a, b) в кадрах 40 мс, не длиннее mx; режем в самой длинной паузе, вторая половина окна важнее.
 // Можно звать по частям: known — сколько флагов уже известно, last — дальше звука нет; p — откуда продолжать. Кусок выдаётся, только если
 // будущие флаги его не изменят
@@ -106,10 +110,10 @@ inline void slices(const std::vector<uint8_t> & v, int known, bool last, const W
         int s = p;
         while (s < n && !v[s]) ++s;
         if (s >= n) {
-            if (!last) p = std::max(p, n - 12);
+            if (!last) p = std::max(p, n - LEAD);
             break;
         }
-        const int a = std::max(p, s - 12), lim = std::min(a + mx, n);
+        const int a = std::max(p, s - LEAD), lim = std::min(a + mx, n);
         int i = s, end = 0, bw = 0, bp = 0;
         if (!last && a + mx + 80 >= n) break;
         while (i < lim) {
@@ -120,7 +124,7 @@ inline void slices(const std::vector<uint8_t> & v, int known, bool last, const W
             int j = i;
             while (j < n && !v[j]) ++j;
             if (j - i >= pz || j == n) {
-                end = j == n ? std::min(i + 20, n) : std::min(i + 20, std::max(i + (j - i) / 2, j - 12));
+                end = j == n ? std::min(i + 20, n) : std::min(i + 20, std::max(i + (j - i) / 2, j - LEAD));
                 break;
             }
             const int g = std::min(j - i, lim - i) * (i >= a + mx / 2 ? 4 : 1);
@@ -172,4 +176,26 @@ inline void compress(const std::vector<uint8_t> & v, int a, int b, std::vector<i
             if ((lead ? j - k <= 25 : j - i <= 40 || k - i < 20 || j - k <= 20) || (j == b && k - i < 20)) keep.push_back(k);
         i = j;
     }
+}
+
+// строк 50 Гц у куска из f кадров 40 мс; кратно 64: внимание считает плитками по 8 строк, а в стеках ds = 8 это 64 строки на 50 Гц.
+// Иначе кусок начинался бы с середины плитки, и текст зависел бы от раскладки по пачкам (--rows)
+inline int seq_len(int f) {
+    return (4 * f - 7) / 2;
+}
+inline int seq_rows(int f) {
+    return (seq_len(f) + 4 + 63) / 64 * 64;
+}
+// хвост куска: лишняя тишина в конце keep срезается, возвращает число кадров нулей после неё. Место до границы 64 строк считается всё равно,
+// поэтому хвост растёт до неё, но не длиннее прежнего (вся тишина + 0.8 с)
+inline int trim_tail(const std::vector<uint8_t> & v, std::vector<int> & keep) {
+    const int nk = (int)keep.size();
+    int ts = 0;
+    while (ts < nk && !v[keep[nk - 1 - ts]]) ++ts;
+    const int speech = nk - ts, mx = ts + 20;
+    int q = std::min(TAIL, mx);
+    while (q < mx && seq_rows(speech + q + 1) == seq_rows(speech + q)) ++q;
+    const int zeros = std::max(0, q - std::min(ts, TAIL_REAL));
+    keep.resize(speech + q - zeros);
+    return zeros;
 }

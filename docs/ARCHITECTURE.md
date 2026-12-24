@@ -5,7 +5,8 @@ The engine reproduces the tinyasr reference pipeline (same model, same text) and
 ```
 file ──► decode (WAV mmap, or several ffmpeg processes in parallel)
      ──► Silero VAD on GPU: speech flags every 40 ms
-     ──► slices: up to 30 s, a new slice after a 0.8 s pause; long silences are squeezed
+     ──► slices: up to 30 s, a new slice after a 0.8 s pause; long silences are squeezed,
+         up to 0.8 s of silence kept before speech and at least 0.5 s after it
      ──► fbank 80 on GPU
      ──► encoder: input convolutions + 6 Zipformer2 stacks (int4 GEMMs on tensor cores)
      ──► TDT decoder: greedy, all slices at once
