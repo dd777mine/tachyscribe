@@ -1,0 +1,32 @@
+# Сборка и данные
+/build/
+/models/
+*.gpu*
+*.obj
+*.exe
+*.lib
+*.exp
+*.pdb
+
+# Внутреннее: черновики, копии, журнал разработки, эталонная копия апстрима
+/scratch/
+/backups/
+/reference/
+LOG.md
+PLAN.md
+*.ctx.md
+.claude/
+
+# Внутренние инструменты замеров и выкатки (личные пути, частные записи, свои серверы)
+scripts/ops/
+scripts/polygon/
+scripts/deploy/
+scripts/private/
+
+# Заготовка сервера на процессоре для своей машины: собирается из внутренней копии апстрима (reference/)
+src/cpu/
+scripts/build/build_cpu.sh
+scripts/build/polygon.bat
+
+# Тестовые записи скачиваются scripts/test.py
+tests/data/

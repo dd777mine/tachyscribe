@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- [tachyscribe] Страница проекта для GitHub Pages: один файл без сборки; screenshot.png кладёт рядом workflow pages.yml -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tachyscribe — speech to text on your NVIDIA GPU</title>
+<meta name="description" content="A from-scratch CUDA engine for tinyasr models: a 3.5-hour audiobook in 1.25 seconds on a laptop RTX 2070 Super. OpenAI-compatible API, runs locally.">
+<style>
+:root { --bg: #fafaf9; --fg: #1c1c1e; --mute: #6b6b70; --line: #dcdcdf; --card: #fff; --acc: #2563eb; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg: #161618; --fg: #e8e8ea; --mute: #9a9aa0; --line: #333338; --card: #1f1f22; --acc: #60a5fa; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 56rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+h1 { font-size: 2.6rem; margin: 0; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 2.75rem 0 .75rem; }
+.lead { font-size: 1.25rem; color: var(--mute); margin: .5rem 0 2rem; }
+a { color: var(--acc); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .75rem; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: 1rem 1.25rem; }
+.stat b { display: block; font-size: 2rem; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--mute); font-size: .9rem; }
+pre { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: 1rem 1.25rem; overflow-x: auto; font-size: .9rem; }
+img { max-width: 100%; border: 1px solid var(--line); border-radius: .75rem; }
+.note { color: var(--mute); font-size: .9rem; }
+li { margin: .3rem 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Tachyscribe</h1>
+  <p class="lead">Speech to text on your own NVIDIA GPU. A from-scratch CUDA engine for
+  <a href="https://github.com/dkaraush/tinyasr">tinyasr</a> models with an OpenAI-compatible API.</p>
+
+  <div class="stats">
+    <div class="stat"><b>1.25 s</b><span>3.5-hour audiobook, process start to exit</span></div>
+    <div class="stat"><b>32 ms</b><span>25 s of speech over HTTP</span></div>
+    <div class="stat"><b>~18 MB</b><span>one executable, no Python or PyTorch to run it</span></div>
+  </div>
+  <p class="note">Laptop RTX 2070 Super, 115 W. Word error rate on the same audiobook: 23.2% (the CPU reference of the same model: 22.0%, 267 s).</p>
+
+  <h2>What you get</h2>
+  <ul>
+    <li><code>/v1/audio/transcriptions</code> like OpenAI, <code>/inference</code> like whisper.cpp server: existing clients only need a new address.</li>
+    <li>English, Russian, Ukrainian, German, French, Polish, Czech, Slovak, with automatic language detection, also inside mixed files.</li>
+    <li>Word timings, TXT / SRT / VTT / JSON, any audio or video through ffmpeg.</li>
+    <li>A web client: drop a file, follow the highlighted word, search, export.</li>
+  </ul>
+  <p><img src="screenshot.png" alt="Web client with a player, highlighted word, search and export" loading="lazy"></p>
+
+  <h2>Quick start</h2>
+  <pre>cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+python scripts/start.py</pre>
+  <p>The last command downloads the models, starts the server and opens the web client.</p>
+
+  <h2>Limits, plainly</h2>
+  <ul>
+    <li>NVIDIA Turing, Ampere or Ada. Hopper and Blackwell are untested.</li>
+    <li>Whole files only, no streaming.</li>
+    <li>Small models: fast and good for drafts, search and subtitles, less accurate than large Whisper models on hard audio.</li>
+  </ul>
+  <p class="note">GPL-3.0-or-later.</p>
+</main>
+</body>
+</html>

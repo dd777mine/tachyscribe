@@ -1,0 +1,48 @@
+# Проверка сборки на каждое изменение: Linux и Windows, CUDA 12.8. Видеокарты у GitHub нет — только сборка и справка.
+name: build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    container: nvidia/cuda:12.8.0-devel-ubuntu22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: tools
+        run: apt-get update && apt-get install -y --no-install-recommends cmake ninja-build g++ python3
+      - name: build
+        run: |
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECTURES=75-real
+          cmake --build build
+      - name: help
+        run: ./build/tachyscribe-cli --help && ./build/tachyscribe --help
+      - name: no private data
+        run: python3 scripts/release/scan.py
+
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Jimver/cuda-toolkit@v0.2.21
+        with:
+          cuda: '12.8.0'
+          method: network
+          sub-packages: '["nvcc", "cudart", "visual_studio_integration"]'
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: build
+        run: |
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECTURES=75-real
+          cmake --build build
+      - name: help
+        run: .\build\tachyscribe-cli.exe --help; .\build\tachyscribe.exe --help
+
+  # AMD Vega (экспериментально): только сборка и справка, карты нет
+  vega:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: build
+        run: docker run --rm -v "$PWD":/w -w /w rocm/dev-ubuntu-24.04:6.3.4 bash -c "bash scripts/build/build_vega.sh && ./build/tachyscribe-cli --help"

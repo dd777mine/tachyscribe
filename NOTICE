@@ -1,0 +1,31 @@
+Tachyscribe
+==================
+License: GNU General Public License v3.0 or later, see LICENSE.
+
+This engine runs models of tinyasr and follows its reference implementation
+(model format, text normalisation, word timing, language rules):
+  tinyasr — https://github.com/dkaraush/tinyasr
+  License: GNU General Public License v3.0 or later, including the model files.
+  Models were trained primarily on YODAS (ESPnet), Creative Commons Attribution:
+  https://huggingface.co/datasets/espnet/yodas3
+Models are not included in this repository; scripts/get-models.py downloads them
+from the tinyasr repository.
+
+The language identifier file (tinylid.bin) is distributed with tinyasr models.
+Only its file format was studied; no code of the tinylid repository is used.
+
+Voice activity detection model: Silero VAD — https://github.com/snakers4/silero-vad
+  License: MIT, Copyright (c) 2020-present Silero Team
+
+HTTP API and the built-in page (src/http_page.h) follow the whisper.cpp server:
+  whisper.cpp — https://github.com/ggml-org/whisper.cpp
+  License: MIT, Copyright (c) 2023-2026 The ggml authors
+
+Third-party code in third_party/ (each file keeps its own license header):
+  cpp-httplib (httplib.h) — MIT, Copyright (c) Yuji Hirose
+  miniaudio (miniaudio.h) — public domain (Unlicense) or MIT-0, David Reid
+  stb_vorbis (stb_vorbis.c) — public domain or MIT, Sean Barrett
+
+Test recordings (downloaded by scripts/test.py, not included):
+  LibriVox recordings — public domain, https://librivox.org
+  jfk.wav — from the whisper.cpp repository (public domain speech)

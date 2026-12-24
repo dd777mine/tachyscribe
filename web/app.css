@@ -1,0 +1,49 @@
+/* [tachyscribe] Оформление веб-клиента: светлая и тёмная тема по настройке системы */
+:root { --bg: #fafaf9; --fg: #1c1c1e; --mute: #6b6b70; --line: #dcdcdf; --card: #fff; --acc: #2563eb; --hl: #fde68a; --hit: #bfdbfe; --bad: #b91c1c; --ok: #15803d; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg: #161618; --fg: #e8e8ea; --mute: #9a9aa0; --line: #333338; --card: #1f1f22; --acc: #60a5fa; --hl: #854d0e; --hit: #1e3a8a; --bad: #f87171; --ok: #4ade80; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; padding: .75rem 1.25rem; border-bottom: 1px solid var(--line); }
+h1 { margin: 0; font-size: 1.15rem; }
+.badge { font-size: .85rem; color: var(--mute); }
+.badge::before { content: "●"; margin-right: .35rem; }
+.badge.ok::before { color: var(--ok); } .badge.down::before { color: var(--bad); }
+#settings { margin-left: auto; font-size: .9rem; }
+#settings summary { cursor: pointer; color: var(--mute); }
+#settings label { display: block; margin-top: .4rem; }
+#engineUrl { width: 18rem; max-width: 100%; }
+main { max-width: 60rem; margin: 0 auto; padding: 1.25rem; }
+#pick { display: flex; gap: 1rem; align-items: stretch; flex-wrap: wrap; }
+#drop { flex: 1 1 20rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; min-height: 8rem; border: 2px dashed var(--line); border-radius: .75rem; background: var(--card); cursor: pointer; text-align: center; padding: 1rem; }
+#drop.over { border-color: var(--acc); }
+#drop span { color: var(--mute); font-size: .9rem; }
+#file { display: none; }
+.lang { display: flex; flex-direction: column; justify-content: center; gap: .25rem; color: var(--mute); font-size: .9rem; }
+input, select, button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: .4rem; padding: .3rem .55rem; }
+button { cursor: pointer; } button:hover { border-color: var(--acc); }
+#busy { margin-top: 1rem; } .stage { display: flex; justify-content: space-between; align-items: center; margin-bottom: .4rem; }
+progress { width: 100%; height: .6rem; }
+.error { margin-top: 1rem; padding: .75rem 1rem; border: 1px solid var(--bad); border-radius: .5rem; color: var(--bad); white-space: pre-line; }
+#result { margin-top: 1.25rem; }
+#mediaBox video { width: 100%; max-height: 50vh; background: #000; border-radius: .5rem; }
+#mediaBox audio { width: 100%; }
+#mediaBox .note { color: var(--mute); font-size: .9rem; }
+.facts { margin: .5rem 0; color: var(--mute); font-size: .9rem; }
+.facts b { color: var(--fg); font-weight: 600; }
+.tools { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; padding: .5rem 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+.search { display: flex; gap: .35rem; align-items: center; } #q { width: 14rem; } #hits { min-width: 4rem; color: var(--mute); font-size: .85rem; text-align: center; }
+.follow { color: var(--mute); font-size: .9rem; }
+.export { margin-left: auto; display: flex; gap: .35rem; align-items: center; color: var(--mute); font-size: .9rem; }
+.mini { flex: 1 1 100%; display: flex; gap: .5rem; align-items: center; padding-bottom: .5rem; border-bottom: 1px dashed var(--line); }
+.mini[hidden] { display: none; }
+#mPlay { min-width: 2.6rem; } #mSeek { flex: 1; padding: 0; border: 0; background: none; accent-color: var(--acc); }
+#mTime { color: var(--mute); font-size: .85rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#text { margin-top: .75rem; }
+#text p { margin: 0 0 .6rem; }
+#text .lg { font-size: .72rem; color: var(--mute); border: 1px solid var(--line); border-radius: .3rem; padding: 0 .3rem; margin-right: .45rem; user-select: none; }
+#text .ts {color: var(--mute); font-size: .8rem; font-variant-numeric: tabular-nums; margin-right: .5rem; cursor: pointer; user-select: none; }
+#text .w { cursor: pointer; border-radius: .2rem; }
+#text .w:hover { text-decoration: underline; }
+#text .w.hit { background: var(--hit); }
+#text .w.hit.cur { outline: 2px solid var(--acc); }
+#text .w.now { background: var(--hl); }

@@ -1,0 +1,81 @@
+<!doctype html>
+<!-- [tachyscribe] Веб-клиент: страница без сборки и установки, работает с API движка (/health, /inference) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tachyscribe — transcription</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <h1>Tachyscribe</h1>
+  <span id="engine" class="badge" title="Engine state" data-ru-title="Состояние движка" data-ru="проверяю движок…">checking the engine…</span>
+  <select id="ui" class="ui" title="Interface language / Язык интерфейса" aria-label="Interface language"><option value="en">EN</option><option value="ru">RU</option></select>
+  <details id="settings">
+    <summary data-ru="Настройки">Settings</summary>
+    <label><span data-ru="Адрес движка">Engine address</span> <input id="engineUrl" type="url" spellcheck="false" placeholder="http://127.0.0.1:8081"></label>
+    <label><span data-ru="Ключ доступа">API key</span> <input id="apiKey" type="password" autocomplete="off" placeholder="if the server runs with --api-key" data-ru-placeholder="если сервер запущен с --api-key"></label>
+    <label><input id="shrink" type="checkbox" checked> <span data-ru="Доставать звук в браузере (16 кГц моно: меньше отправлять, серверу меньше работы)">Extract audio in the browser (16 kHz mono: less to upload, less work for the server)</span></label>
+  </details>
+</header>
+
+<main>
+  <section id="pick">
+    <label id="drop" for="file">
+      <input id="file" type="file" accept="audio/*,video/*,.mkv,.opus,.ogg,.m4a,.flac,.wav">
+      <b data-ru="Перетащите аудио или видео сюда">Drop audio or video here</b>
+      <span data-ru="или нажмите, чтобы выбрать файл">or click to choose a file</span>
+    </label>
+    <label class="lang"><span data-ru="Язык">Language</span>
+      <select id="lang">
+        <option value="auto" data-ru="авто">auto</option>
+        <option value="ru" data-ru="русский">Russian</option>
+        <option value="uk" data-ru="украинский">Ukrainian</option>
+        <option value="en" data-ru="английский">English</option>
+      </select>
+    </label>
+  </section>
+
+  <section id="busy" hidden>
+    <div class="stage"><span id="stage"></span> <button id="cancel" type="button" data-ru="Отмена">Cancel</button></div>
+    <progress id="bar" max="1"></progress>
+  </section>
+
+  <div id="error" class="error" hidden></div>
+
+  <section id="result" hidden>
+    <div id="mediaBox"></div>
+    <div id="facts" class="facts"></div>
+    <div id="tools" class="tools">
+      <div id="mini" class="mini" hidden>
+        <button id="mPlay" type="button" title="Play / pause" data-ru-title="Пуск / пауза">▶</button>
+        <button id="mBack" type="button" title="Back 5 seconds" data-ru-title="Назад на 5 секунд">−5</button>
+        <button id="mFwd" type="button" title="Forward 5 seconds" data-ru-title="Вперёд на 5 секунд">+5</button>
+        <input id="mSeek" type="range" min="0" max="1000" step="1" value="0" aria-label="Position" data-ru-label="Позиция">
+        <span id="mTime">0:00 / 0:00</span>
+      </div>
+      <div class="search">
+        <input id="q" type="search" placeholder="Search the text" data-ru-placeholder="Поиск по тексту" spellcheck="false">
+        <span id="hits"></span>
+        <button id="prev" type="button" title="Previous (Shift+Enter)" data-ru-title="Предыдущее (Shift+Enter)">↑</button>
+        <button id="next" type="button" title="Next (Enter)" data-ru-title="Следующее (Enter)">↓</button>
+      </div>
+      <label class="follow"><input id="follow" type="checkbox" checked> <span data-ru="следить за словом">follow the word</span></label>
+      <div class="export">
+        <span data-ru="Скачать:">Download:</span>
+        <button type="button" data-fmt="txt">TXT</button>
+        <button type="button" data-fmt="srt">SRT</button>
+        <button type="button" data-fmt="vtt">VTT</button>
+        <button type="button" data-fmt="json">JSON</button>
+      </div>
+    </div>
+    <article id="text"></article>
+  </section>
+</main>
+<script src="engine.js"></script>
+<script src="i18n.js"></script>
+<script src="extract.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
