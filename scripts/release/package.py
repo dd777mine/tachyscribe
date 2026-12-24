@@ -6,7 +6,7 @@ import hashlib, os, re, sys, zipfile
 
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 EXE = '.exe' if os.name == 'nt' else ''
-FILES = ['LICENSE', 'NOTICE', 'README.md', 'README.ru.md', 'CHANGELOG.md', 'docs', 'web', 'scripts/start.py', 'scripts/get-models.py']
+FILES = ['LICENSE', 'NOTICE', 'README.md', 'README.ru.md', 'CHANGELOG.md', 'start.bat', 'docs', 'web', 'scripts/start.py', 'scripts/get-models.py']
 
 
 def main():

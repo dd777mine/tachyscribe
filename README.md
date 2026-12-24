@@ -42,6 +42,8 @@ curl -F file=@talk.mp3 http://127.0.0.1:8081/v1/audio/transcriptions
 
 On Windows run the commands from a "x64 Native Tools" prompt; binaries get `.exe`. Building for your GPU only is faster: `-DCMAKE_CUDA_ARCHITECTURES=native`.
 
+**Windows release archive:** unpack it and double-click `start.bat` — it starts the server, loads the default model and opens the web client in your browser (the first run downloads the models, which needs Python 3; after that Python is not needed). `start.bat all` also loads German, French, Polish, Czech and Slovak. `start.bat` from the project root works the same way after a build.
+
 ## Features
 
 - **Small:** one executable (~18 MB built for four GPU targets: Turing, Ampere, Ada, Hopper; ~8 MB for one) and ~38 MB of model per language group; no Python, PyTorch or other runtime to install.

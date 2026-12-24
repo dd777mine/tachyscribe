@@ -6,7 +6,7 @@ First public version.
 
 - OpenAI-compatible `POST /v1/audio/transcriptions` and `GET /v1/models`; access key (`--api-key`), upload limit (`--max-upload`).
 - Experimental AMD Vega 8 (gfx90c) build through HIP.
-- One-command start: `scripts/start.py`.
+- One-command start: `scripts/start.py`; on Windows also `start.bat`: double-click starts the server and opens the web client, and downloads the models on the first run.
 - English messages and web interface; Russian with `TACHYSCRIBE_LANG=ru` and the switch in the page header.
 - GPU engine for tinyasr models (Zipformer2 + TDT): VAD, fbank, encoder and decoder on the GPU, int4 weights and activations on tensor cores; 8-bit modes (`--planes 22`, `--a8`).
 - Single-file mode with TXT / SRT / VTT / JSON outputs; any audio or video through ffmpeg, decoded in parallel with recognition.
