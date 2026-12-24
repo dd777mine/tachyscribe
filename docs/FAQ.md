@@ -28,7 +28,7 @@ Use `--http 0.0.0.0:8081 --api-key <key>` (or the `TACHYSCRIBE_API_KEY` variable
 Another server is already running. Stop it with `tachyscribe-cli --stop`, or give a second one its own `--http` port and `TACHYSCRIBE_PIPE` name.
 
 **"not enough video memory"**
-Another program holds the GPU. The server waits and retries; if it still fails, close that program or lower `--rows`.
+Another program holds the GPU. The server waits and retries; if it still fails, close that program. `--rows 2048` needs less memory, but the recognised text can differ noticeably from the default.
 
 **Is there streaming recognition?**
 No, whole files only.
