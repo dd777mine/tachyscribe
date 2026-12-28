@@ -8,7 +8,7 @@
 
 **Speech-to-text on NVIDIA GPUs: a 3.5-hour Russian audiobook is transcribed in 1.12 seconds — process start to exit — on a laptop RTX 2070 Super in the "Silent" power scheme on AC power.**
 
-Tachyscribe (Greek *tachys*, fast) is a from-scratch CUDA engine for [tinyasr](https://github.com/dkaraush/tinyasr) models (Zipformer2 encoder + TDT transducer). The models are tinyasr's, not ours: `scripts/get-models.py` downloads them from the tinyasr repository. The whole pipeline runs on the GPU: voice activity detection, features, encoder, decoder, word timings. It speaks both the OpenAI transcription API (`/v1/audio/transcriptions`) and the `whisper.cpp` server API, so existing clients only need a new address. Everything runs on your own machine. An experimental HIP port covers the AMD Vega 8 integrated GPU (gfx90c, Linux) — see [below](#amd-experimental).
+Tachyscribe (Greek *tachys*, fast) is a from-scratch CUDA engine for [tinyasr](https://github.com/dkaraush/tinyasr) models (Zipformer2 encoder + TDT transducer). The models are tinyasr's, not ours: `scripts/get-models.py` downloads them from the tinyasr repository. The whole pipeline runs on the GPU: voice activity detection, features, encoder, decoder, word timings. It speaks both the OpenAI transcription API (`/v1/audio/transcriptions`) and the `whisper.cpp` server API, so existing clients only need a new address. Everything runs on your own machine. A HIP port covers the AMD Vega 8 integrated GPU (gfx90c, Linux) — see [below](#amd-vega-8).
 
 ## Speed and accuracy
 
@@ -117,7 +117,7 @@ The output format follows the extension: `.txt`, `.srt`, `.vtt`, `.json`. `tachy
 - NVIDIA GPU, Turing or newer with int4 tensor cores: RTX 20xx / 30xx / 40xx, GTX 16xx, T4, A10, L4, A100. Hopper and Blackwell are untested (int4 MMA may be unavailable).
 - Driver for CUDA 12.x. About 1.8 GB of VRAM while a file is processed, ~100 MB when idle.
 - Windows 10/11 or Linux (x86-64 with AVX2).
-- AMD: experimental, see [below](#amd-experimental).
+- AMD: Vega 8 on Linux, see [below](#amd-vega-8).
 - To build: CUDA Toolkit 12.x, CMake 3.20+, MSVC 2019+ (Windows) or GCC 9+ (Linux), Python 3 for the scripts.
 - [ffmpeg](https://ffmpeg.org/) in `PATH` for anything other than 16 kHz mono WAV.
 
@@ -130,7 +130,7 @@ The output format follows the extension: `.txt`, `.srt`, `.vtt`, `.json`. `tachy
 - The server speaks plain HTTP. When you open it to the network (`--http 0.0.0.0:8081`), always give it `--api-key` and consider `--max-upload`; across untrusted networks put a TLS reverse proxy in front.
 - Not verified yet: Linux with an NVIDIA card is verified only partially; the web client has not been tested in Firefox. CI (`build.yml`) passed on the first push: it builds for Linux, Windows and the Vega 8 (HIP) target and checks `--help` and `scripts/release/scan.py`; it has no GPU, so the engine itself is not tested there.
 
-## AMD (experimental)
+## AMD Vega 8
 
 There is a HIP port for the Vega 8 integrated GPU (gfx90c), tested on that chip only and on Linux only. It needs ROCm, its own or in a container:
 
