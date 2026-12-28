@@ -114,7 +114,7 @@ The output format follows the extension: `.txt`, `.srt`, `.vtt`, `.json`. `tachy
 
 ## Requirements
 
-- NVIDIA GPU, Turing or newer with int4 tensor cores: RTX 20xx / 30xx / 40xx, GTX 16xx, T4, A10, L4, A100. Hopper and Blackwell are untested (int4 MMA may be unavailable).
+- An NVIDIA GPU with tensor cores and int4. Tested only on a laptop RTX 2070 Super. Other RTX 20xx, RTX 30xx / 40xx, T4, A10, L4 and A100 should work but the engine has not been run on them. GTX 16xx has no tensor cores and is not expected to work; Hopper and Blackwell are untested (int4 MMA may be unavailable).
 - Driver for CUDA 12.x. About 1.8 GB of VRAM while a file is processed, ~100 MB when idle.
 - Windows 10/11 or Linux (x86-64 with AVX2).
 - AMD: Vega 8 on Linux, see [below](#amd-vega-8).
@@ -128,7 +128,7 @@ The output format follows the extension: `.txt`, `.srt`, `.vtt`, `.json`. `tachy
 - No streaming mode yet: whole files only.
 - Scripts without spaces between words (Chinese, Khmer) are not supported by the subtitle builder.
 - The server speaks plain HTTP. When you open it to the network (`--http 0.0.0.0:8081`), always give it `--api-key` and consider `--max-upload`; across untrusted networks put a TLS reverse proxy in front.
-- Not verified yet: Linux with an NVIDIA card is verified only partially; the web client has not been tested in Firefox. CI (`build.yml`) passed on the first push: it builds for Linux, Windows and the Vega 8 (HIP) target and checks `--help` and `scripts/release/scan.py`; it has no GPU, so the engine itself is not tested there.
+- Not verified: Linux with an NVIDIA card is only partially verified, and the web client has not been tried in Firefox. CI builds the engine for Linux, Windows and Vega 8 (HIP) but has no GPU, so recognition itself is not run there.
 
 ## AMD Vega 8
 

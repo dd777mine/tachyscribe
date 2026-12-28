@@ -4,7 +4,7 @@
 No. Recognition runs on your GPU. The network is used once, by `scripts/get-models.py`, to download the models from the tinyasr repository.
 
 **Which GPUs work?**
-NVIDIA Turing, Ampere and Ada (RTX 20xx–40xx, GTX 16xx, T4, A10, L4, A100). The engine is built and measured on an RTX 2070 Super; Hopper and Blackwell are untested and may lack int4 matrix instructions. There is also a port for the AMD Vega 8 (Linux), see the README.
+NVIDIA cards with tensor cores and int4. The engine is built and measured on a laptop RTX 2070 Super only; other RTX 20xx–40xx cards, T4, A10, L4 and A100 should work but have not been tried. GTX 16xx has no tensor cores; Hopper and Blackwell are untested and may lack int4 matrix instructions. There is also a port for the AMD Vega 8 (Linux), see the README.
 
 **How much video memory does it need?**
 About 1.8 GB while a file is processed, ~100 MB when the server is idle. `--keep <s>` sets how long memory is held after a file, `--keep -1` holds it permanently.
